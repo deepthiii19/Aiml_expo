@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            width: 450px;
+            text-align: center;
+        }
+        h1 {
+            color: #444;
+            margin-bottom: 15px;
+        }
+        .section {
+            text-align: left;
+            margin: 10px 0;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #f3f3f3;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+        .back-btn {
+            margin-top: 20px;
+            display: inline-block;
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Results</h1>
+
+        <div class="section">
+            <strong>Your Input:</strong>
+            <p>{{ user_input }}</p>
+        </div>
+
+        <div class="section">
+            <strong>Detected Symptoms:</strong>
+            {% if detected_symptoms %}
+                <ul>
+                    {% for sym in detected_symptoms %}
+                        <li>{{ sym }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No symptoms detected.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <strong>Predicted Diseases:</strong>
+            {% if predictions %}
+                <ul>
+                    {% for disease, info in predictions %}
+                        <li>
+                            <strong>{{ disease }}</strong> — Confidence: {{ info.confidence }}%
+                            ({{ info.matching_symptoms }}/{{ info.total_symptoms }} matched)
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No matching diseases found.</p>
+            {% endif %}
+        </div>
+
+        <a href="/" class="back-btn">Go Back</a>
+    </div>
+</body>
+</html>
